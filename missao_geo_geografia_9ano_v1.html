@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Missão GEO — Geografia 9º Ano</title>
+<style>
+:root{--bg:#09111f;--panel:#14243a;--panel2:#1d3450;--ink:#f2f7ff;--muted:#b6c5d8;--cyan:#55dce8;--lime:#a7e36b;--gold:#ffd166;--red:#ff8198;--line:#3b5878}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0,#1c4058,transparent 38%),var(--bg);color:var(--ink);font:16px/1.5 system-ui,Arial,sans-serif}
+header{text-align:center;padding:25px 15px 8px}.eyebrow{color:var(--cyan);font-weight:900;letter-spacing:.16em;font-size:.8rem}h1{font-size:clamp(2rem,6vw,3.2rem);margin:5px}.muted{color:var(--muted)}
+.wrap{max-width:1000px;margin:auto;padding:12px 16px 45px}.panel{background:linear-gradient(145deg,#1a2e48,#101d30);border:1px solid var(--line);border-radius:18px;padding:clamp(15px,3vw,23px);margin:12px 0}.hidden{display:none!important}
+.top{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}.pill{background:#243b58;border:1px solid var(--line);padding:6px 11px;border-radius:99px;font-size:.9rem}
+.bar{height:8px;background:#293d58;border-radius:10px;flex:1;min-width:100px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--lime));width:0}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}.tab,button{font:inherit;font-weight:800;cursor:pointer;border:1px solid var(--line);border-radius:11px;padding:11px 14px}.tab{background:#172a42;color:var(--muted)}.tab.active{background:#15536a;color:white;border-color:var(--cyan)}.tab:disabled{opacity:.4;cursor:not-allowed}
+button{background:var(--cyan);color:#071522}.secondary{background:#2b405d;color:white}.gold{background:var(--gold);color:#241900}.choice{display:block;width:100%;text-align:left;background:#263d5b;color:white;margin:8px 0}.choice:disabled{opacity:.65;cursor:default}
+.field{display:grid;gap:5px;margin:12px 0}.field input,.answer{padding:12px;border-radius:9px;background:#0b1728;border:1px solid var(--line);color:white;max-width:460px;font:inherit}.controls{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.teacher,.room{background:#0e1a2c;border:1px dashed #607b9b;border-radius:14px;padding:14px;margin:14px 0}.drawn{color:var(--gold);font-size:1.1rem;font-weight:850;min-height:58px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:650px;margin:18px auto}.cell{min-height:92px;background:#263d5b;color:white;border-color:#536b8b}.cell.marked{background:#24513f;border:2px solid var(--lime)}.memory{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0}.mem{min-height:105px;background:#263d5b;color:white;font-size:.92rem}.mem.open{background:#15536a;color:white}.mem.done{background:#28513f;color:white}
+.question{font-size:1.12rem;font-weight:800;margin:14px 0}.feedback{padding:12px;border-radius:10px;background:#10323a;margin-top:12px}.bad{background:#422733;color:#ffe0e7}.good{background:#153d32;color:#e1ffed}.room h3{color:var(--gold);margin:0 0 6px}.codebox{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.history{background:#0e1a2c;border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:14px}.history ul{margin:7px 0;padding-left:20px}.history li{margin:4px 0;color:#ffd9e1}
+details{background:#0e1a2c;border:1px solid var(--line);border-radius:12px;padding:12px;margin:12px 0}summary{cursor:pointer;font-weight:800;color:var(--gold)}footer{text-align:center;color:var(--muted);font-size:.85rem;margin:22px}
+@media(max-width:600px){.memory{grid-template-columns:repeat(3,1fr)}.cell{min-height:82px;font-size:.86rem}.panel{padding:15px}}
+@media print{body{background:white;color:#111}.panel,.history{background:white;color:#111;border:1px solid #999}.muted{color:#444}button,nav,.bar{display:none!important}}
+</style></head>
+<body>
+<header><div class="eyebrow">GEOGRAFIA • 9º ANO</div><h1>MISSÃO GEO</h1><p class="muted">Explore o mundo, interprete informações e desbloqueie os desafios.</p></header>
+<main class="wrap">
+<div class="top"><span class="pill" id="who">Participante: não identificado</span><div class="bar"><i id="progress"></i></div><span class="pill">Pontos: <b id="score">0</b></span><span class="pill">Erros: <b id="errors">0</b></span></div>
+<section class="panel" id="start"><h2>Antes de começar</h2><p class="muted">Digite seu nome. Se estiver em dupla, escrevam os dois nomes.</p><div class="field"><label>Nome do participante / dupla</label><input id="name" placeholder="Ex.: Ana e Pedro"></div><button onclick="begin()">Iniciar missão</button></section>
+<div id="game" class="hidden">
+<nav><button class="tab active" id="t0" onclick="show(0)">1. Bingo</button><button class="tab" id="t1" disabled>2. Memória 🔒</button><button class="tab" id="t2" disabled>3. Escape Room 🔒</button></nav>
+<section class="panel" id="s0"><h2>01 — Bingo de conceitos</h2><p class="muted">O professor sorteia uma definição. Leia com atenção e clique no conceito correspondente da sua cartela. Cada resposta correta vale 1 ponto. Complete uma linha, coluna ou diagonal.</p>
+<div class="controls"><button onclick="newCard()">Gerar minha cartela</button></div>
+<div class="teacher"><b>Painel de sorteio do professor</b><p class="muted">Sorteie uma definição e leia em voz alta. Os alunos procuram o conceito correspondente.</p><div class="drawn" id="drawn">Aguardando o primeiro sorteio.</div><div class="controls"><button class="gold" id="drawBtn" onclick="draw()">Sortear definição</button></div><span class="muted" id="drawCount">0 definições sorteadas</span></div>
+<div class="grid" id="card"></div><p class="muted" id="bmsg">Gere sua cartela para começar.</p><button id="bnext" disabled onclick="finishBingo()">Concluir Bingo e avançar</button></section>
+<section class="panel hidden" id="s1"><h2>02 — Jogo da memória</h2><p class="muted">Encontre os oito pares entre conceito e explicação. Cada tentativa incorreta é registrada e desconta 2 pontos.</p><div class="top"><span class="pill">Pares: <b id="pairs">0/8</b></span><span class="pill">Tentativas: <b id="moves">0</b></span></div><div class="memory" id="memory"></div><p class="muted" id="mmsg">Selecione duas cartas por vez.</p><button id="mnext" disabled onclick="finishMemory()">Concluir memória e avançar</button></section>
+<section class="panel hidden" id="s2"><h2>03 — Escape Room: missão planeta conectado</h2><p class="muted">O centro de análise geográfica foi bloqueado. Resolva os cinco mecanismos para recuperar os dados e reativar o sistema.</p><div class="room" id="room"><h3 id="rtitle"></h3><span class="pill" id="rprogress"></span><div class="question" id="rq"></div><div id="puzzle"></div><div id="rfeedback"></div></div><button id="rnext" class="gold hidden" onclick="nextRoom()">Abrir próxima sala</button><div id="final" class="hidden"></div></section>
+<div class="history"><b>Registro de erros</b><p class="muted">Cada erro desconta 2 pontos. O histórico registra em qual etapa ocorreu.</p><ul id="errorList"><li>Nenhum erro registrado.</li></ul></div>
+<details><summary>Área do professor — charadas e códigos de validação</summary><p class="muted">Após o Escape Room, o aluno responde oralmente à charada sorteada. Se acertar, informe o código correspondente.</p><ol id="teacherKey"></ol><p class="muted">Os códigos ficam no próprio arquivo HTML; esta validação organiza a dinâmica presencial, mas não é uma proteção contra consulta ao código-fonte.</p></details>
+</div><footer>Missão GEO • A próxima fase é liberada somente após concluir a anterior.</footer></main>
+<script>
+const concepts=[
+["Grandes Navegações","Expedições marítimas europeias dos séculos XV e XVI em busca de riquezas, territórios e rotas comerciais."],
+["Colonização","Ocupação e controle de territórios por uma potência estrangeira, frequentemente com exploração de povos e recursos."],
+["Globalização","Integração mundial ampliada pelos transportes, comunicações, comércio e relações econômicas."],
+["Hibridização cultural","Mistura de elementos de diferentes culturas, criando novas manifestações, hábitos e expressões."],
+["Exclusão digital","Desigualdade no acesso à internet, aos equipamentos e às oportunidades oferecidas pelas tecnologias."],
+["Monções","Ventos sazonais que mudam de direção e provocam alternância entre períodos chuvosos e secos."],
+["Clima temperado","Clima com estações do ano mais marcadas e variação de temperatura entre verão e inverno."],
+["Oriente Médio","Região estratégica que conecta Europa, Ásia e África e está próxima de importantes rotas comerciais."],
+["PIB","Indicador que soma o valor dos bens e serviços produzidos em um país."],
+["Inflação","Aumento generalizado dos preços de produtos e serviços ao longo do tempo."],
+["PIB real","Medida da produção econômica que desconta os efeitos da inflação."],
+["Guerra Fria","Disputa política, econômica, ideológica e militar entre Estados Unidos e União Soviética após a Segunda Guerra."],
+["Bloco capitalista","Grupo de países liderado pelos Estados Unidos durante a Guerra Fria."],
+["Bloco socialista","Grupo de países liderado pela União Soviética durante a Guerra Fria."],
+["Desmatamento","Retirada ou destruição da cobertura vegetal de uma área."],
+["Emissões de CO₂","Liberação de dióxido de carbono na atmosfera, especialmente pela queima de combustíveis fósseis."],
+["Transporte fluvial","Deslocamento de pessoas e mercadorias por rios navegáveis."],
+["Visão de mundo nos mapas","Ideias, interesses e escolhas de quem produz um mapa podem influenciar o que aparece no centro e como o mundo é representado."],
+["População australiana","A maior concentração populacional da Austrália ocorre nas áreas costeiras, associada a condições mais favoráveis de clima e disponibilidade de água."],
+["Correntes oceânicas","Movimentos de grandes massas de água que podem influenciar as temperaturas das áreas litorâneas."],
+["Empresas transnacionais","Empresas que atuam em diferentes países e conectam mercados e atividades econômicas."],
+["Tecnologias digitais","Internet, redes sociais, inteligência artificial e Big Data, associadas à fase mais recente da globalização."]
+];
+const memoryPairs=[
+["Grandes Navegações","Expansão marítima europeia, busca de riquezas e abertura de rotas, com relações de exploração e dominação."],
+["Hibridização cultural","Combinação de costumes, comidas, músicas, palavras e hábitos de diferentes origens."],
+["Exclusão digital","Parte da população não consegue acessar plenamente internet, equipamentos ou benefícios digitais."],
+["Monções","Ventos que mudam conforme as estações e alternam períodos de chuva e seca."],
+["Oriente Médio","Área de ligação entre três continentes e próxima de rotas comerciais importantes."],
+["PIB real","Indicador que permite comparar a produção econômica descontando a variação dos preços."],
+["Guerra Fria","Período de rivalidade entre o bloco capitalista, liderado pelos EUA, e o socialista, liderado pela URSS."],
+["Transporte fluvial","Uso de rios navegáveis como caminhos para transportar cargas e pessoas."]
+];
+let score=0,errors=0,name="",card=[],marked=new Set(),drawPool=[],drawn=[],current=null,deck=[],first=null,locked=false,moves=0,matched=0,ri=0,roomSolved=false,gatePick=null;
+const $=id=>document.getElementById(id);
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function shuffle(a){let x=a.slice();for(let i=x.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x}
+function norm(s){return String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCase().replace(/[^A-Z0-9]/g,"")}
+function update(){ $("score").textContent=score;$("errors").textContent=errors;$("progress").style.width=(score>0?Math.min(100,score/2):0)+"%"}
+function begin(){name=$("name").value.trim()||"Participante";$("who").textContent="Participante: "+name;$("start").classList.add("hidden");$("game").classList.remove("hidden");newCard();resetMemory();$("teacherKey").innerHTML=riddles.map(r=>`<li>${esc(r.q)} — <b>${esc(r.a)}</b> — código <b>${r.code}</b></li>`).join("");}
+function mistake(where){errors++;score=Math.max(0,score-2);$("errorList").querySelector("li")?.remove();let li=document.createElement("li");li.textContent=where; $("errorList").appendChild(li);if(!$("errorList").children.length)$("errorList").innerHTML="<li>Nenhum erro registrado.</li>";update()}
+function newCard(){card=shuffle(concepts.map(x=>x[0])).slice(0,9);marked.clear();current=null;drawPool=shuffle(concepts.slice());drawn=[];$("drawn").textContent="Aguardando o primeiro sorteio.";$("drawCount").textContent="0 definições sorteadas";$("drawBtn").disabled=false;$("bnext").disabled=true;$("bmsg").textContent="Cartela pronta. O professor pode sortear a primeira definição.";renderCard()}
+function renderCard(){$("card").innerHTML=card.map((c,i)=>`<button class="cell ${marked.has(i)?"marked":""}" ${marked.has(i)?"disabled":""} onclick="choose(${i})">${esc(c)}</button>`).join("")}
+function draw(){if(!drawPool.length){$("drawn").textContent="Todas as definições foram sorteadas. Gere uma nova cartela para reiniciar.";return}let p=drawPool.pop();current=p;$("drawn").textContent=p[1];drawn.push(p[0]);$("drawCount").textContent=drawn.length+" definições sorteadas"}
+function choose(i){if(!current){$("bmsg").textContent="Aguarde o sorteio de uma definição.";return}if(marked.has(i))return;if(card[i]===current[0]){marked.add(i);score++;$("bmsg").textContent="Correto! Você identificou o conceito correspondente. (+1 ponto)";renderCard();update();if(hasBingo()){$("bmsg").textContent="BINGO! Linha, coluna ou diagonal completa. Fase concluída.";$("bnext").disabled=false}}else{$("bmsg").textContent="Esse conceito não corresponde à definição sorteada. Tente novamente. (−2 pontos)";mistake("Bingo — conceito selecionado incorretamente: "+card[i])}}
+function hasBingo(){return [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]].some(line=>line.every(i=>marked.has(i)))}
+function finishBingo(){score+=10;update();$("t1").disabled=false;$("t1").textContent="2. Memória";show(1)}
+function show(n){if(n===1&&$("t1").disabled||n===2&&$("t2").disabled)return;[0,1,2].forEach(i=>{$("s"+i).classList.toggle("hidden",i!==n);$("t"+i).classList.toggle("active",i===n)})}
+function resetMemory(){deck=shuffle(memoryPairs.flatMap((p,i)=>[{id:i,txt:p[0]},{id:i,txt:p[1]}]));first=null;locked=false;moves=matched=0;$("pairs").textContent="0/8";$("moves").textContent="0";$("mnext").disabled=true;renderMemory()}
+function renderMemory(){$("memory").innerHTML=deck.map((c,i)=>`<button class="mem ${c.done?"done":c.open?"open":""}" ${c.done?"disabled":""} onclick="flip(${i})">${c.done||c.open?esc(c.txt):"?"}</button>`).join("")}
+function flip(i){if(locked||deck[i].done||deck[i].open)return;deck[i].open=true;renderMemory();if(first===null){first=i;return}moves++;$("moves").textContent=moves;let a=deck[first],b=deck[i];if(a.id===b.id){a.done=b.done=true;matched++;score+=2;$("pairs").textContent=matched+"/8";$("mmsg").textContent="Par correto! (+2 pontos)";first=null;renderMemory();update();if(matched===8){$("mmsg").textContent="Todos os pares encontrados. Fase concluída.";$("mnext").disabled=false}}else{mistake("Memória — tentativa "+moves+": cartas sem correspondência");$("mmsg").textContent="As cartas não formam um par. Tente novamente. (−2 pontos)";locked=true;let old=first;first=null;setTimeout(()=>{deck[old].open=false;deck[i].open=false;locked=false;renderMemory()},900)}}
+function finishMemory(){score+=10;update();$("t2").disabled=false;$("t2").textContent="3. Escape Room";show(2);renderRoom()}
+const rooms=[
+{title:"Sala 1 — Arquivo da globalização",story:"O arquivo histórico apresenta quatro momentos da integração mundial. Para abrir a gaveta, identifique a fase associada à expansão marítima europeia, à colonização de novos territórios e à integração comercial entre continentes.",q:"Qual é essa fase da globalização?",opts:["Primeira fase","Segunda fase","Terceira fase","Quarta fase"],a:0,why:"A expansão marítima europeia e a colonização estão associadas à primeira fase da globalização.",code:"ROTAS"},
+{title:"Sala 2 — Laboratório econômico",story:"O painel compara o valor da produção de bens e serviços ao longo dos anos. O cálculo precisa retirar a influência do aumento geral dos preços para verificar se a produção realmente cresceu.",q:"Qual indicador deve ser utilizado?",opts:["PIB nominal","PIB real","Inflação","Taxa de desemprego"],a:1,why:"O PIB real desconta os efeitos da inflação e permite observar a variação efetiva da produção.",code:"REAL"},
+{title:"Sala 3 — Sala dos blocos",story:"O mapa político está incompleto. Depois da Segunda Guerra Mundial, duas potências lideraram blocos rivais: uma defendia o capitalismo e a outra liderava o socialismo.",q:"Digite o nome da potência que liderava o bloco socialista.",type:"input",a:"UNIAO SOVIETICA",why:"A União Soviética liderava o bloco socialista, enquanto os Estados Unidos lideravam o bloco capitalista.",code:"URSS"},
+{title:"Sala 4 — Estação ambiental",story:"O gráfico mostra uma queda nas emissões mundiais de CO₂ em 2020 e aumento nos anos seguintes. A queda coincidiu com a pandemia, quando muitas atividades econômicas e deslocamentos foram reduzidos.",q:"Qual fator ajuda a explicar a queda de 2020? Digite uma palavra-chave.",type:"input",a:"PANDEMIA",why:"A redução de atividades econômicas e deslocamentos durante a pandemia contribuiu para a queda temporária das emissões.",code:"CLIMA"},
+{title:"Sala 5 — Centro de mapas",story:"Um mapa-múndi foi reorganizado para colocar o Brasil no centro. O sistema precisa reconhecer que mapas não são representações totalmente neutras: escolhas de projeção, centro e destaque podem expressar perspectivas.",q:"Complete: os mapas podem refletir interesses e ______ de mundo.",type:"input",a:"VISOES",why:"A posição central e a forma de representar os territórios podem expressar visões de mundo e escolhas humanas.",code:"PERSPECTIVA"}
+];
+const riddles=[
+{q:"O que fica maior quanto mais você tira dele?",a:"BURACO",code:"4827"},
+{q:"Tenho cidades, mas não tenho casas; tenho rios, mas não tenho água. O que sou?",a:"MAPA",code:"1639"},
+{q:"O que tem ponteiro, mas não aponta caminhos; tem números, mas não faz contas?",a:"RELOGIO",code:"7052"},
+{q:"Quanto mais seca, mais molhada fica. O que é?",a:"TOALHA",code:"2914"},
+{q:"O que sobe e desce, mas permanece no mesmo lugar?",a:"ESCADA",code:"8361"},
+{q:"Tem folhas, mas não é árvore; tem capa, mas não é roupa. O que é?",a:"LIVRO",code:"5148"},
+{q:"O que pode atravessar uma janela sem quebrá-la?",a:"LUZ",code:"9273"},
+{q:"O que tem muitos dentes, mas não consegue morder?",a:"PENTE",code:"6405"}
+];
+function renderRoom(){let p=rooms[ri];roomSolved=false;$("rtitle").textContent=p.title;$("rprogress").textContent="Sala "+(ri+1)+" de 5";$("rq").textContent=p.story+" "+p.q;let area=$("puzzle");if(p.opts){area.innerHTML=p.opts.map((x,i)=>`<button class="choice" onclick="checkRoom(${i})">${x}</button>`).join("")}else{area.innerHTML=`<div class="codebox"><input class="answer" id="panswer" placeholder="Digite sua resposta"><button onclick="checkInput()">Desbloquear</button></div><p class="muted">Acentos e espaços não interferem na correção.</p>`}$("rfeedback").innerHTML="";$("rnext").classList.add("hidden");$("room").classList.remove("hidden")}
+function checkRoom(i){let p=rooms[ri];document.querySelectorAll("#puzzle button").forEach(b=>b.disabled=true);if(i===p.a)solveRoom();else{$("rfeedback").innerHTML=`<div class="feedback bad">Resposta incorreta. (−2 pontos) ${p.why}<br><button class="secondary" onclick="renderRoom()">Tentar novamente</button></div>`;mistake(p.title+" — alternativa incorreta")}}
+function checkInput(){let p=rooms[ri],v=norm($("panswer").value);if(v===norm(p.a))solveRoom();else{$("rfeedback").innerHTML=`<div class="feedback bad">Resposta incorreta. (−2 pontos) ${p.why}<br><button class="secondary" onclick="renderRoom()">Tentar novamente</button></div>`;mistake(p.title+" — resposta digitada incorretamente")}}
+function solveRoom(){let p=rooms[ri];roomSolved=true;score+=10;update();$("rfeedback").innerHTML=`<div class="feedback good"><b>Mecanismo liberado! Código da sala: ${p.code}</b><br>${p.why}<br>+10 pontos</div>`;$("rnext").classList.remove("hidden");document.querySelectorAll("#puzzle button").forEach(b=>b.disabled=true)}
+function nextRoom(){if(!roomSolved)return;ri++;if(ri<rooms.length)renderRoom();else showGate()}
+function showGate(){$("room").classList.add("hidden");$("rnext").classList.add("hidden");let f=$("final");f.classList.remove("hidden");gatePick=riddles[Math.floor(Math.random()*riddles.length)];f.innerHTML=`<h2>Etapa final — validação com o professor</h2><p>Você concluiu os cinco desafios! Resolva a charada abaixo e diga a resposta oralmente ao professor.</p><div class="room"><span class="pill">Desafio de encerramento</span><div class="question">${esc(gatePick.q)}</div><p class="muted">Não digite a resposta. Se acertar, o professor fornecerá um código numérico de quatro dígitos.</p><label for="teacherCode">Código fornecido pelo professor</label><div class="codebox"><input class="answer" id="teacherCode" inputmode="numeric" maxlength="4" placeholder="4 dígitos"><button onclick="unlock()">Validar código</button></div><div id="gateFeedback"></div></div>`}
+function unlock(){let code=($("teacherCode").value||"").replace(/\D/g,"");if(code===gatePick.code){$("gateFeedback").innerHTML='<div class="feedback good"><b>Código correto. Resultado liberado!</b></div>';setTimeout(showResult,400)}else{mistake("Validação final — código incorreto");$("gateFeedback").innerHTML='<div class="feedback bad">Código incorreto. Confira com o professor. (−2 pontos)</div>'}}
+function showResult(){$("final").innerHTML=`<h2>Missão concluída!</h2><p>Parabéns, ${esc(name)}! Você concluiu as três fases e validou o resultado com o professor.</p><h2 style="color:var(--lime)">Pontuação final: ${score}</h2><p>Total de erros: <b>${errors}</b></p><p>O histórico de erros está registrado na tela.</p><button onclick="window.print()">Imprimir / salvar resultado em PDF</button>`}
+</script></body></html>
